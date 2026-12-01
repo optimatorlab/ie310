@@ -36,7 +36,8 @@ def show_graph(query, caption=None, **params):
     """Draw the nodes and relationships a Cypher query returns (interactive).
 
     Nodes are labelled with their `name` or `title` property; pass `caption="some_property"`
-    to label them with a different property. The query must return nodes, relationships,
+    to label them with a different property, or a list such as `caption=["first_name", "course_id"]`
+    to use the first property each node has. The query must return nodes, relationships,
     or paths, for example:
         show_graph("MATCH p = (:Person)-[:ACTED_IN]->(:Movie) RETURN p LIMIT 20")
     """
@@ -50,7 +51,7 @@ def show_graph(query, caption=None, **params):
             "such as m.title. Check that it matches something (try it with cypher() first) and "
             "that it returns whole nodes, relationships, or paths, for example RETURN p or RETURN m."
         ) from None
-    keys = [caption] if caption else ["name", "title"]
+    keys = [caption] if isinstance(caption, str) else (caption or ["name", "title"])
     for node in graph.nodes:
         for key in keys:
             if node.properties.get(key) is not None:

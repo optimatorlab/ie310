@@ -24,11 +24,11 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-This installs `jupyterlab`, `pandas`, `neo4j` (the official Python driver), and `neo4j-viz` (draws interactive graphs in the notebook). The versions in `requirements.txt` are the versions pinned for this course.
+This installs `jupyterlab`, `pandas`, `neo4j` (the official Python driver), and `neo4j-viz` (draws interactive graphs in the notebook). For Lesson 2 it also installs `sqlalchemy`, `pymysql`, and `cryptography`, which let pandas read the MySQL `school` database. The versions in `requirements.txt` are the versions pinned for this course.
 
 ## 3. Start Jupyter
 
-Make sure Neo4j is running and the movies graph is loaded (see the install guide), then, in the `neo4j` folder with your environment activated:
+Make sure Neo4j is running and the movies graph is loaded (see the install guide). **Lesson 2 also needs MySQL running** with the `school` database loaded (Class 1: [`../mySQL/README.md`](../mySQL/README.md)). The two Docker containers run side by side. Then, in the `neo4j` folder with your environment activated:
 
 ```
 jupyter lab
@@ -57,6 +57,11 @@ The notebooks connect to `bolt://127.0.0.1:7687` as `neo4j` / `ie310neo4j`. To u
 
 `IE310_DB_USER` and `IE310_DB_PASSWORD` work the same way.
 
+Lesson 2 also connects to MySQL, by default at `mysql+pymysql://student:student@127.0.0.1:3306/school` (the Class 1 login). Neo4j already uses `IE310_DB_URL`, so the MySQL address has its own variable, `IE310_MYSQL_URL`:
+
+* macOS / Linux: `export IE310_MYSQL_URL="mysql+pymysql://student:student@127.0.0.1:3307/school"`
+* Windows PowerShell: `$env:IE310_MYSQL_URL = "mysql+pymysql://student:student@127.0.0.1:3307/school"`
+
 ## If the graph drawing does not appear
 
 `show_graph` needs a browser that can run JavaScript, which JupyterLab and VS Code both do. If the drawing stays blank, you can draw small results with networkx and matplotlib instead:
@@ -84,4 +89,6 @@ plt.show()
 | `ModuleNotFoundError: No module named 'ie310_neo4j'` | Jupyter was not started from the `neo4j` folder. Stop it and run `jupyter lab` there. |
 | `ModuleNotFoundError` for anything else | Run the `pip install` line above in the **same** environment Jupyter uses. |
 | Queries run but return an empty table | The movies graph isn't loaded. See step 2 of the install guide. |
+| Lesson 2: `OperationalError: (2003) Can't connect to MySQL server` | MySQL isn't running, or the wrong port. Start it (see `../mySQL/README.md`), or set `IE310_MYSQL_URL`. |
+| Lesson 2: `(1045) Access denied for user 'student'` or `(1049) Unknown database 'school'` | The Class 1 setup is incomplete. See the MySQL troubleshooting table in `../mySQL/RUNNING_NOTEBOOKS.md`. |
 | `pip` says no matching version | Your Python is older than 3.11. Install a newer Python and redo step 1. |
