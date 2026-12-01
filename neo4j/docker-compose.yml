@@ -1,0 +1,32 @@
+# Neo4j for IE 310.   Start:  docker compose up -d      Stop:  docker compose down
+# Wipe everything and start fresh:  docker compose down -v
+# Login (throwaway, local only):  neo4j / ie310neo4j
+# Runs alongside the MySQL setup: Neo4j uses ports 7474 and 7687, MySQL uses 3306.
+services:
+  neo4j:
+    image: neo4j:2026.10.2-community     # official Neo4j image, Community Edition
+    container_name: ie310-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/ie310neo4j       # user/password (the password must be at least 8 characters)
+      # Downloads the Graph Data Science (GDS) Community plugin the first time the container starts
+      # (needs internet). The jar is kept in the neo4j_plugins volume afterwards.
+      NEO4J_PLUGINS: '["graph-data-science"]'
+    ports:
+      - "127.0.0.1:7474:7474"            # Neo4j Browser (optional web UI); only reachable from your own computer
+      - "127.0.0.1:7687:7687"            # Bolt, used by Python; only reachable from your own computer
+    volumes:
+      - neo4j_data:/data
+      - neo4j_plugins:/plugins
+      # Lesson data scripts; load them with the commands in INSTALL_docker.md.
+      - ./cypher:/cypher:ro
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "ie310neo4j", "RETURN 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  neo4j_data:
+  neo4j_plugins:
