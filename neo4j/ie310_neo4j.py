@@ -40,7 +40,16 @@ def show_graph(query, caption=None, **params):
     or paths, for example:
         show_graph("MATCH p = (:Person)-[:ACTED_IN]->(:Movie) RETURN p LIMIT 20")
     """
-    graph = from_neo4j(driver.execute_query(query, params))
+    try:
+        graph = from_neo4j(driver.execute_query(query, params))
+    except ValueError as err:
+        if "No graph entities" not in str(err):
+            raise
+        raise ValueError(
+            "show_graph has nothing to draw: the query returned no rows, or only plain values "
+            "such as m.title. Check that it matches something (try it with cypher() first) and "
+            "that it returns whole nodes, relationships, or paths, for example RETURN p or RETURN m."
+        ) from None
     keys = [caption] if caption else ["name", "title"]
     for node in graph.nodes:
         for key in keys:
