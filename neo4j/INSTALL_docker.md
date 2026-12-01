@@ -52,7 +52,7 @@ You should see 15 `Movie` nodes and 39 `Person` nodes. It is safe to run the loa
 
 ## 4. Optional: Neo4j Browser
 
-Open <http://localhost:7474> and sign in with user `neo4j`, password `ie310neo4j` (leave the connection URL as it is). Browser draws query results as a graph and is handy for exploring. The notebooks do not need it.
+Open <http://localhost:7474> and sign in with user `neo4j`, password `ie310neo4j` (leave the connection URL as it is, unless you moved Bolt to 7688 as described below; then use `bolt://localhost:7688`). Browser draws query results as a graph and is handy for exploring. The notebooks do not need it.
 
 ## Troubleshooting
 

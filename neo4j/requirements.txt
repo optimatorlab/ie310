@@ -1,4 +1,4 @@
-# Versions the notebooks were tested with. Install with: pip install -r requirements.txt
+# Versions pinned for this course. Install with: pip install -r requirements.txt
 jupyterlab==4.6.6
 pandas==3.1.2
 neo4j==6.4.1

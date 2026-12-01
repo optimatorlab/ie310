@@ -1,6 +1,6 @@
 # Run the notebooks
 
-You need Python 3.11+ and Jupyter. If you used a virtual environment for the MySQL notebooks, you can reuse it (skip to step 2) or make a new one here. Using a separate `venv` inside this `neo4j` folder keeps the two units apart.
+You need Python 3.11+ and Jupyter. Create a separate virtual environment named `venv` inside this `neo4j` folder (step 1) rather than reusing the one from the MySQL notebooks. That one may be on Python 3.10 (these packages need 3.11+), and installing these pinned versions could change package versions the MySQL notebooks rely on.
 
 ## 1. Create a virtual environment (once)
 
@@ -24,7 +24,7 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-This installs `jupyterlab`, `pandas`, `neo4j` (the official Python driver), and `neo4j-viz` (draws interactive graphs in the notebook). The versions in `requirements.txt` are the ones the notebooks were tested with.
+This installs `jupyterlab`, `pandas`, `neo4j` (the official Python driver), and `neo4j-viz` (draws interactive graphs in the notebook). The versions in `requirements.txt` are the versions pinned for this course.
 
 ## 3. Start Jupyter
 
